@@ -1,0 +1,16 @@
+name: moss_ttsd_generate
+description: Generate multi-speaker dialogue audio with local MOSS-TTSD v1.0 from a JSONL file.
+command: C:\Users\apkos\ai\MOSS-TTSD\tools\moss_ttsd_generate.ps1
+args:
+  - name: jsonl
+    type: string
+    required: true
+    description: Absolute or relative path to the input JSONL file.
+  - name: outdir
+    type: string
+    required: false
+    default: .\outputs
+    description: Output directory for generated WAV files and output.jsonl.
+returns:
+  type: string
+  description: Absolute path to the output directory.

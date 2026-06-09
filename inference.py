@@ -43,16 +43,8 @@ def _load_model_and_processor(args: argparse.Namespace, device: str):
         ).to(device)
 
     if device.startswith("cuda"):
-        try:
-            model = _load_model_with_attn("flash_attention_2")
-        except Exception as flash_exc:
-            print(
-                "[WARN] flash_attention_2 unavailable, fallback to sdpa. "
-                f"error={flash_exc}"
-            )
-            model = _load_model_with_attn("sdpa")
-    else:
-        model = _load_model_with_attn("sdpa")
+        print("[INFO] Windows-safe attention backend: forcing sdpa on CUDA.")
+    model = _load_model_with_attn("sdpa")
 
     model.eval()
     return model, processor
