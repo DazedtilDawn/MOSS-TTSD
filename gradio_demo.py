@@ -96,21 +96,9 @@ def resolve_attn_implementation(requested: str, device: torch.device, dtype: tor
     if requested_norm not in {"", "auto"}:
         return requested
 
-    # Prefer FlashAttention 2 when package + device conditions are met.
-    if (
-        device.type == "cuda"
-        and importlib.util.find_spec("flash_attn") is not None
-        and dtype in {torch.float16, torch.bfloat16}
-    ):
-        major, _ = torch.cuda.get_device_capability(device)
-        if major >= 8:
-            return "flash_attention_2"
-
-    # CUDA fallback: use PyTorch SDPA kernels.
     if device.type == "cuda":
         return "sdpa"
 
-    # CPU fallback.
     return "eager"
 
 

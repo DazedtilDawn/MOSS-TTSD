@@ -1,0 +1,29 @@
+# Local Python/runtime state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local model downloads and Hugging Face caches
+models/
+wsl_models_safe/*
+!wsl_models_safe/PATCHES.md
+
+# Generated generation inputs/outputs
+inputs/
+output/
+outputs/
+
+# Operator runtime state and logs
+state/
+spark_route_log.jsonl
+*.log
+
+# Local scratch and backup scripts
+test_moss_ttsd.py
+*.bak
+*.bak-*
+*.bak_*
